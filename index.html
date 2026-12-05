@@ -11,102 +11,194 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#FFF8F1; --surface:#FFFFFF; --surface2:#FFF1E6; --line:#F0DDD0;
-    --text:#1E1B18; --muted:#6B625B; --accent:#E4531E; --accent-dark:#C24313; --accent-soft:#FFE8DB;
-    --green:#1B7A4D; --green-bg:#E6F4EC; --amber:#9A6B00; --amber-bg:#FFF3D6;
-    --radius:18px; --shadow:0 8px 30px rgba(60,30,10,.08);
+    --bg:#FAF1E6; --bg-dot:rgba(122,72,18,.08);
+    --surface:#FFFFFF; --surface2:#FBF0E1; --field:#FFFDF8;
+    --line:#EDDCC7; --line-strong:#DFC5A4;
+    --text:#221812; --muted:#77604C;
+    --accent:#D9480F; --accent-dark:#B03A08; --accent-soft:#FFE3D0; --accent-glow:rgba(217,72,15,.30);
+    --teal:#0C7A66; --teal-dark:#095C4D; --teal-soft:#D9EFE8;
+    --gold:#9A6B00; --gold-dark:#7D5600; --gold-soft:#FBEED0;
+    --green:#177245; --green-bg:#E1F2E7;
+    --amber:#8A5D00; --amber-bg:#FBEDC6;
+    --ink:#221610;
+    --hero-a:#2B1A10; --hero-b:#1B110B;
+    --code-bg:#251910; --code-text:#F7EADA;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(84,46,8,.05),0 18px 42px -20px rgba(84,46,8,.22);
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#161210; --surface:#211C19; --surface2:#2A2320; --line:#3A322E; --text:#F5EFEA; --muted:#B8ACA3; --accent:#FF7A45; --accent-dark:#FF7A45; --accent-soft:#3A241A; --green:#4ADE8A; --green-bg:#173325; --amber:#FFC94D; --amber-bg:#332A12; --shadow:0 8px 30px rgba(0,0,0,.35); }
+    :root{
+      --bg:#161110; --bg-dot:rgba(255,235,214,.05);
+      --surface:#221B17; --surface2:#2A211B; --field:#1C1512;
+      --line:#3B2E26; --line-strong:#524034;
+      --text:#F7EFE5; --muted:#BCA48F;
+      --accent:#FF7A3D; --accent-dark:#FF9A66; --accent-soft:#3E2515; --accent-glow:rgba(255,122,61,.28);
+      --teal:#3EC9B0; --teal-dark:#3EC9B0; --teal-soft:#15332C;
+      --gold:#F0B84B; --gold-dark:#F0B84B; --gold-soft:#382B0F;
+      --green:#4ADE8A; --green-bg:#173325;
+      --amber:#FFC94D; --amber-bg:#332A12;
+      --ink:#0E0A08;
+      --hero-a:#241812; --hero-b:#120C09;
+      --code-bg:#100B08; --code-text:#F7EADA;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 42px -20px rgba(0,0,0,.55);
+    }
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.65}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);background-image:radial-gradient(var(--bg-dot) 1.2px,transparent 1.35px);background-size:22px 22px;color:var(--text);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
   button,[role="button"],select,input,textarea,label.file-btn{min-height:44px}
   a{color:var(--accent)}
-  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
-  /* header */
-  .hero{padding:8px 0 6px}
-  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
-  .badge i{width:8px;height:8px;background:var(--accent);border-radius:50%;display:block}
-  h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:14px 0 10px;font-weight:800;letter-spacing:-.02em}
-  h1 span{color:var(--accent)}
-  .lead{color:var(--muted);font-size:17px;max-width:640px;margin:0}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
-  .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
-  .step b{width:30px;height:30px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:15px;margin-bottom:8px}
-  .step strong{display:block;font-size:15px;line-height:1.35}
-  .step small{color:var(--muted);line-height:1.45;display:block;margin-top:3px}
-  /* cards */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
-  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
-  .card-head h2{font-size:20px;margin:0;line-height:1.3}
-  .card-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
-  .num{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 52px}
+  svg{display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{background:linear-gradient(155deg,var(--hero-a),var(--hero-b));border-radius:26px;color:#FBF2E6;padding:14px 30px 26px;box-shadow:0 24px 50px -22px rgba(43,20,5,.55);overflow:hidden}
+  .perf{height:12px;background-image:radial-gradient(rgba(255,240,220,.30) 2.6px,transparent 3.1px);background-size:26px 12px;background-position:center}
+  .hero-main{display:flex;gap:28px;align-items:center;padding:20px 0 4px}
+  .hero-text{flex:1 1 auto;min-width:0}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,138,80,.16);border:1px solid rgba(255,138,80,.35);color:#FFC09A;font-weight:700;font-size:13px;padding:6px 13px;border-radius:999px}
+  .badge i{width:8px;height:8px;background:#FF8A50;border-radius:50%;display:block;box-shadow:0 0 0 4px rgba(255,138,80,.18)}
+  h1{font-size:clamp(32px,6vw,50px);line-height:1.14;margin:16px 0 12px;font-weight:800;letter-spacing:-.015em;color:#FFF8EF}
+  h1 span{color:#FF8A50}
+  .lead{color:rgba(251,242,230,.78);font-size:16.5px;max-width:600px;margin:0}
+  /* decorative video frame */
+  .frame{flex:0 0 auto;width:164px;background:#120B07;border:1px solid rgba(255,240,220,.16);border-radius:16px;padding:10px;transform:rotate(3deg);animation:floaty 6s ease-in-out infinite alternate}
+  @keyframes floaty{from{transform:rotate(3deg) translateY(0)}to{transform:rotate(3deg) translateY(-7px)}}
+  .frame .screen{aspect-ratio:9/11.5;background:linear-gradient(180deg,#40240F,#241207);border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .frame .screen::before,.frame .screen::after{content:"";position:absolute;top:0;bottom:0;width:9px;background-image:radial-gradient(rgba(255,240,220,.35) 1.8px,transparent 2.2px);background-size:9px 15px;background-position:center}
+  .frame .screen::before{left:3px}.frame .screen::after{right:3px}
+  .playbtn{width:54px;height:54px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;box-shadow:0 10px 24px -6px rgba(217,72,15,.7)}
+  .playbtn svg{width:24px;height:24px;margin-left:3px}
+  .subpill{position:absolute;bottom:11px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.18);color:#FFD9A3;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .frame .cap{padding:10px 2px 2px;display:grid;gap:6px}
+  .frame .cap i{display:block;height:7px;border-radius:99px;background:rgba(255,240,220,.22)}
+  .frame .cap i:last-child{width:58%;background:rgba(255,138,80,.55)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+  .step{background:rgba(255,246,235,.055);border:1px solid rgba(255,240,220,.14);border-radius:15px;padding:15px 16px}
+  .step b{width:31px;height:31px;border-radius:50%;background:#FF8A50;color:#2A1404;display:grid;place-items:center;font-size:15.5px;margin-bottom:9px;font-weight:800}
+  .step strong{display:block;font-size:15.5px;line-height:1.35;color:#FFF6EA}
+  .step small{color:rgba(251,242,230,.68);line-height:1.5;display:block;margin-top:3px;font-size:13px}
+
+  /* ---------- CARDS ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:20px}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-bottom:16px;border-bottom:1px dashed var(--line-strong);margin-bottom:18px}
+  .card-head h2{font-size:21px;margin:0;line-height:1.3;font-weight:800}
+  .card-head p{margin:5px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+  .num{flex:0 0 auto;width:40px;height:40px;border-radius:13px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 8px 16px -6px var(--accent-glow)}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.steps{gap:8px}}
-  .drop{border:1.8px dashed var(--line);background:var(--surface2);border-radius:14px;padding:16px;text-align:left;transition:.15s}
-  .drop.drag{border-color:var(--accent);background:var(--accent-soft)}
-  .drop .icon{width:44px;height:44px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:22px;margin-bottom:10px}
-  .drop strong{font-size:16px;display:block}
-  .drop p{color:var(--muted);font-size:13px;margin:4px 0 12px;line-height:1.5}
-  .file-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--text);color:var(--bg);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px;width:100%}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid3,.grid2{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.hero{padding:12px 18px 20px}.frame{display:none}.card{padding:19px 16px}}
+
+  /* drop zones */
+  .drop{border:1.6px dashed var(--line-strong);background:var(--surface);border-radius:16px;padding:18px;text-align:left;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+  .drop:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(84,46,8,.35)}
+  .drop.drag{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.012)}
+  .drop .icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px}
+  .drop .icon svg{width:25px;height:25px}
+  #dropVideo .icon{background:var(--accent-soft);color:var(--accent-dark)}
+  #dropAudio .icon{background:var(--teal-soft);color:var(--teal)}
+  #dropSrt .icon{background:var(--gold-soft);color:var(--gold)}
+  .drop strong{font-size:16.5px;display:block;line-height:1.35}
+  .drop p{color:var(--muted);font-size:13px;margin:5px 0 13px;line-height:1.55;min-height:40px}
+  .file-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--text);color:var(--bg);border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;width:100%;transition:filter .15s,transform .15s}
+  .file-btn svg{width:16px;height:16px}
+  .file-btn:hover{filter:brightness(1.18)}
+  .file-btn:active{transform:scale(.985)}
+  #dropAudio .file-btn{background:var(--teal);color:#fff}
+  #dropSrt .file-btn{background:var(--gold);color:#fff}
+  @media(prefers-color-scheme:dark){#dropAudio .file-btn,#dropSrt .file-btn{color:#191007}}
   input[type=file]{display:none}
-  .fname{display:none;margin-top:10px;background:var(--green-bg);color:var(--green);border-radius:10px;padding:9px 11px;font-size:13px;font-weight:600;word-break:break-all;line-height:1.45}
+  .fname{display:none;margin-top:11px;background:var(--green-bg);color:var(--green);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;word-break:break-all;line-height:1.45}
   .fname.show{display:block}
-  video,audio{width:100%;margin-top:10px;border-radius:10px;display:none}
+  video,audio{width:100%;margin-top:11px;border-radius:10px;display:none}
   video.show,audio.show{display:block}
   video{background:#000;max-height:220px}
+
+  /* fields */
   label.lbl{display:block;font-weight:700;font-size:15px;margin:0 0 7px}
-  textarea,select,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:13px 14px;font:inherit;font-size:15px;outline:none}
-  textarea:focus,select:focus,input:focus{border-color:var(--accent)}
+  textarea,select,input[type=text]{width:100%;border:1.5px solid var(--line);background:var(--field);color:var(--text);border-radius:13px;padding:13px 14px;font:inherit;font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+  textarea:focus,select:focus,input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
   textarea{resize:vertical;line-height:1.7}
-  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:6px;flex-wrap:wrap;gap:6px}
-  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%238a6f57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');background-repeat:no-repeat;background-position:right 15px center;cursor:pointer}
+  select:disabled{cursor:not-allowed;opacity:.75;background-color:var(--surface2)}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:7px;flex-wrap:wrap;gap:6px}
+  .hint{font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55}
+
   /* checklist */
-  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
   @media(max-width:600px){.checklist{grid-template-columns:1fr}}
-  .checklist li{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
-  .dot{width:24px;height:24px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#E8DDD6;color:var(--muted)}
+  .checklist li{display:flex;gap:11px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14px;font-weight:600;transition:background .2s,border-color .2s}
+  .dot{width:26px;height:26px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:800;background:#E7D8C6;color:var(--muted);transition:background .2s,color .2s}
+  @media(prefers-color-scheme:dark){.dot{background:#3A2E25}}
   li.ok .dot{background:var(--green);color:#fff}
-  li.ok{border-color:var(--green)}
+  li.ok{border-color:var(--green);background:var(--green-bg)}
+
   /* buttons */
-  .btn{border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:16px}
-  .btn-primary{background:var(--accent);color:#fff;width:100%;padding:16px;font-size:18px}
-  .btn-primary:active{background:var(--accent-dark)}
+  .btn{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-size:16px;transition:background .15s,transform .15s,box-shadow .15s,filter .15s}
+  .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .btn:active{transform:scale(.99)}
+  .btn-primary{background:var(--accent);color:#fff;width:100%;padding:16px;font-size:18px;box-shadow:0 14px 26px -10px var(--accent-glow)}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
   .btn-dark{background:var(--text);color:var(--bg)}
-  .btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--line)}
-  .btn-claude{background:#1E1B18;color:#fff;width:100%;padding:16px;font-size:17px}
-  @media(prefers-color-scheme:dark){.btn-claude{background:#F5EFEA;color:#161210}}
+  .btn-dark:hover{filter:brightness(1.15)}
+  .btn-ghost{background:var(--surface);color:var(--text);border:1.5px solid var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .btn-claude{background:var(--ink);color:#FBF2E6;width:100%;padding:16px;font-size:17px;box-shadow:0 14px 26px -12px rgba(20,10,4,.5)}
+  .btn-claude:hover{transform:translateY(-1px);filter:brightness(1.25)}
+  @media(prefers-color-scheme:dark){.btn-claude{background:#F5EFEA;color:#161210;box-shadow:none}}
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   @media(max-width:600px){.actions{grid-template-columns:1fr}}
+
+  /* output */
   .output-wrap{display:none}
   .output-wrap.show{display:block}
-  #promptOut{min-height:300px;font-size:14px;line-height:1.75;background:var(--surface2)}
-  .notice{display:none;border-radius:12px;padding:13px 14px;font-size:14px;line-height:1.6;margin-top:12px}
+  #promptOut{min-height:300px;font-size:13.5px;line-height:1.8;background:var(--code-bg);color:var(--code-text);border-color:rgba(0,0,0,.2);caret-color:var(--accent)}
+  #promptOut:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .notice{display:none;border-radius:13px;padding:13px 15px;font-size:14px;line-height:1.6;margin-top:12px}
   .notice.show{display:block}
   .notice.warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber)}
   .notice.good{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
-  .how{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px}
+  .how{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-top:14px;font-size:14px}
   .how ol{margin:8px 0 0;padding-left:20px;color:var(--muted)}
   .how ol li{margin:5px 0}
   .how strong{color:var(--text)}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 10px 0;line-height:1.6}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg);padding:13px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:36px;padding:24px 10px 0;border-top:1px solid var(--line);line-height:1.7}
+  .foot-dots{display:flex;justify-content:center;gap:7px;margin-bottom:13px}
+  .foot-dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong);display:block}
+  .foot-dots i:nth-child(2){background:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#FBF2E6;border:1px solid rgba(255,240,220,.18);padding:13px 19px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.3);opacity:0;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+  @media(prefers-color-scheme:dark){.toast{background:#F5EFEA;color:#161210}}
   .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <span class="badge"><i></i> সবকিছু এক জায়গায় গুছিয়ে নাও</span>
-    <h1>ভিডিও প্রম্পট <span>মেকার</span></h1>
-    <p class="lead">রেফারেন্স ভিডিও, স্ক্রিপ্ট, অডিও আর SRT — চারটা জিনিস এখানে একবার দাও। এখান থেকে তৈরি হয়ে যাবে একটা নিখুঁত প্রম্পট। তারপর এক ট্যাপে Claude খুলে যাবে আর প্রম্পটটা কপি হয়ে যাবে — Claude-এ গিয়ে ফাইলগুলো অ্যাটাচ করে পেস্ট করে Send চাপলেই কাজ শেষ।</p>
+    <div class="perf" aria-hidden="true"></div>
+    <div class="hero-main">
+      <div class="hero-text">
+        <span class="badge"><i></i> সবকিছু এক জায়গায় গুছিয়ে নাও</span>
+        <h1>ভিডিও প্রম্পট <span>মেকার</span></h1>
+        <p class="lead">রেফারেন্স ভিডিও, স্ক্রিপ্ট, অডিও আর SRT — চারটা জিনিস এখানে একবার দাও। এখান থেকে তৈরি হয়ে যাবে একটা নিখুঁত প্রম্পট। তারপর এক ট্যাপে Claude খুলে যাবে আর প্রম্পটটা কপি হয়ে যাবে — Claude-এ গিয়ে ফাইলগুলো অ্যাটাচ করে পেস্ট করে Send চাপলেই কাজ শেষ।</p>
+      </div>
+      <div class="frame" aria-hidden="true">
+        <div class="screen">
+          <div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg></div>
+          <span class="subpill">শুধু 2D কার্টুন</span>
+        </div>
+        <div class="cap"><i></i><i></i></div>
+      </div>
+    </div>
     <div class="steps">
       <div class="step"><b>১</b><strong>ফাইলগুলো দাও</strong><small>রেফারেন্স ভিডিও, অডিও আর SRT ফাইল সিলেক্ট করো</small></div>
       <div class="step"><b>২</b><strong>স্ক্রিপ্ট লেখো</strong><small>ভিডিওতে যা বলা / দেখানো হবে, সেই স্ক্রিপ্টটা বসাও</small></div>
       <div class="step"><b>৩</b><strong>Claude-এ পাঠাও</strong><small>“Claude-এ নিয়ে যাও” চাপলে Claude খুলবে — ওখানে ফাইল অ্যাটাচ + পেস্ট করে Send</small></div>
     </div>
+    <div class="perf" style="margin-top:22px" aria-hidden="true"></div>
   </header>
 
   <!-- STEP 1 FILES -->
@@ -114,33 +206,33 @@
     <div class="card-head"><div><h2>১ · তোমার ফাইলগুলো</h2><p>ফাইলগুলো শুধু তোমার ফোন/কম্পিউটারেই থাকে — এখানে কোথাও আপলোড হয় না। নাম আর সময় দেখে প্রম্পটে সেগুলোর কথা লিখে দেওয়া হবে, যাতে Claude বুঝতে পারে কোন ফাইলটা কীসের।</p></div><div class="num">১</div></div>
     <div class="grid3">
       <div class="drop" id="dropVideo">
-        <div class="icon">🎬</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5"/><path d="M7 2.5v19M17 2.5v19M2.5 12h19M2.5 7h4.5M2.5 17h4.5M17 17h4.5M17 7h4.5"/></svg></div>
         <strong>রেফারেন্স ভিডিও</strong>
         <p>যে ভিডিওর মতো স্টাইল / লুক চাও — MP4, MOV, WebM</p>
-        <label class="file-btn" for="videoFile">ভিডিও সিলেক্ট করো</label>
+        <label class="file-btn" for="videoFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12.5"/></svg>ভিডিও সিলেক্ট করো</label>
         <input type="file" id="videoFile" accept="video/*">
         <div class="fname" id="videoName"></div>
         <video id="videoPrev" controls playsinline></video>
       </div>
       <div class="drop" id="dropAudio">
-        <div class="icon">🎙️</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3 3 0 0 0-3 3v6.5a3 3 0 0 0 6 0V5.5a3 3 0 0 0-3-3Z"/><path d="M19 10.5V12a7 7 0 0 1-14 0v-1.5"/><path d="M12 19v2.5"/></svg></div>
         <strong>অডিও / ভয়েসওভার</strong>
         <p>তৈরি করা ন্যারেশন বা ভয়েস ফাইল — MP3, WAV, M4A</p>
-        <label class="file-btn" for="audioFile">অডিও সিলেক্ট করো</label>
+        <label class="file-btn" for="audioFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12.5"/></svg>অডিও সিলেক্ট করো</label>
         <input type="file" id="audioFile" accept="audio/*">
         <div class="fname" id="audioName"></div>
         <audio id="audioPrev" controls></audio>
       </div>
       <div class="drop" id="dropSrt">
-        <div class="icon">💬</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M10.9 10a2.3 2.3 0 1 0 0 4M17.9 10a2.3 2.3 0 1 0 0 4"/></svg></div>
         <strong>SRT সাবটাইটেল ফাইল</strong>
         <p>.srt ফাইল দিলে টাইমিংসহ পুরো লেখা প্রম্পটে ঢুকে যাবে</p>
-        <label class="file-btn" for="srtFile">SRT সিলেক্ট করো</label>
+        <label class="file-btn" for="srtFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12.5"/></svg>SRT সিলেক্ট করো</label>
         <input type="file" id="srtFile" accept=".srt,.vtt,.txt,text/plain">
         <div class="fname" id="srtName"></div>
       </div>
     </div>
-    <div style="margin-top:14px">
+    <div style="margin-top:16px">
       <label class="lbl" for="srtText">অথবা SRT-এর লেখা এখানে পেস্ট করো</label>
       <textarea id="srtText" rows="5" placeholder="1&#10;00:00:00,000 --> 00:00:03,500&#10;এখানে সাবটাইটেলের লেখা..."></textarea>
       <div class="meta"><span id="srtMeta">কোনো SRT দেওয়া হয়নি</span><span>ফাইল দিলে এখানে অটো বসে যাবে</span></div>
@@ -154,7 +246,7 @@
     <textarea id="scriptText" rows="9" placeholder="এখানে পুরো স্ক্রিপ্টটা লেখো বা পেস্ট করো...&#10;&#10;যেমন: একটা ছোট ছেলে প্রতিদিন স্কুলে যায়..."></textarea>
     <div class="meta"><span id="scriptMeta">০ শব্দ</span><span>স্ক্রিপ্ট ছাড়া প্রম্পট তৈরি হবে না</span></div>
 
-    <div class="grid2" style="margin-top:16px">
+    <div class="grid2" style="margin-top:18px">
       <div>
         <label class="lbl" for="styleSel">ভিডিওর স্টাইল</label>
         <select id="styleSel" disabled>
@@ -187,7 +279,7 @@
         </select>
       </div>
     </div>
-    <div style="margin-top:14px">
+    <div style="margin-top:16px">
       <label class="lbl" for="extraText">আর কিছু বলার থাকলে (ঐচ্ছিক)</label>
       <input type="text" id="extraText" placeholder="যেমন: চরিত্রটা যেন আগের ভিডিওর মতোই থাকে, রং যেন উজ্জ্বল হয়...">
     </div>
@@ -202,21 +294,21 @@
       <li id="chkAudio"><span class="dot">–</span> অডিও ফাইল</li>
       <li id="chkSrt"><span class="dot">–</span> SRT সাবটাইটেল</li>
     </ul>
-    <div style="height:14px"></div>
-    <button class="btn btn-primary" id="genBtn" type="button">✨ প্রম্পট তৈরি করো</button>
+    <div style="height:16px"></div>
+    <button class="btn btn-primary" id="genBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.7 9.3 19.5 11 13.7 12.7 12 18.5 10.3 12.7 4.5 11 10.3 9.3Z"/><path d="M19 3.2v2.8M17.6 4.6h2.8"/></svg>প্রম্পট তৈরি করো</button>
     <div class="notice warn" id="warnBox"></div>
 
     <div class="output-wrap" id="outputWrap">
-      <div style="height:18px"></div>
+      <div style="height:20px"></div>
       <label class="lbl" for="promptOut">তোমার তৈরি প্রম্পট — চাইলে এখানে এডিটও করতে পারবে</label>
       <textarea id="promptOut"></textarea>
       <div class="meta"><span id="promptMeta"></span><span>Claude-এ পাঠানোর আগে ফাইল ৩টা ওখানে অ্যাটাচ করে নিও</span></div>
 
-      <button class="btn btn-claude" id="claudeBtn" type="button">🚀 Claude-এ নিয়ে যাও — প্রম্পট কপি হয়ে Claude খুলবে</button>
+      <button class="btn btn-claude" id="claudeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17.5 6.5"/><path d="M8.2 6.5h9.3v9.3"/></svg>Claude-এ নিয়ে যাও — প্রম্পট কপি হয়ে Claude খুলবে</button>
       <div class="notice good" id="goodBox"></div>
       <div class="actions">
-        <button class="btn btn-dark" id="copyBtn" type="button">📋 প্রম্পট কপি করো</button>
-        <button class="btn btn-ghost" id="dlBtn" type="button">⬇️ .txt ফাইল ডাউনলোড</button>
+        <button class="btn btn-dark" id="copyBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11.5" height="11.5" rx="2"/><path d="M5.5 15h-1a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2H12a2 2 0 0 1 2 2v1"/></svg>প্রম্পট কপি করো</button>
+        <button class="btn btn-ghost" id="dlBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 10.5 5 5 5-5"/><path d="M12 15.5v-11"/></svg>.txt ফাইল ডাউনলোড</button>
       </div>
       <div class="how">
         <strong>Claude-এ গিয়ে কী করবে — ৩টা ধাপ:</strong>
@@ -229,7 +321,10 @@
     </div>
   </section>
 
-  <footer>ভিডিও প্রম্পট মেকার — আকাশের ভিডিও বানানোর কাজ সহজ করার জন্য<br>ফাইলগুলো এই পেজের বাইরে কোথাও যায় না, সব কাজ তোমার ডিভাইসেই হয়।</footer>
+  <footer>
+    <div class="foot-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    ভিডিও প্রম্পট মেকার — আকাশের ভিডিও বানানোর কাজ সহজ করার জন্য<br>ফাইলগুলো এই পেজের বাইরে কোথাও যায় না, সব কাজ তোমার ডিভাইসেই হয়।
+  </footer>
 </div>
 <div class="toast" id="toast"></div>
 
