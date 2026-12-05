@@ -98,8 +98,11 @@
   .drop .icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px}
   .drop .icon svg{width:25px;height:25px}
   #dropVideo .icon{background:var(--accent-soft);color:var(--accent-dark)}
-  #dropAudio .icon{background:var(--teal-soft);color:var(--teal)}
-  #dropSrt .icon{background:var(--gold-soft);color:var(--gold)}
+  #dropAudio .icon,#dropHookAudio .icon{background:var(--teal-soft);color:var(--teal)}
+  #dropSrt .icon,#dropHookSrt .icon{background:var(--gold-soft);color:var(--gold)}
+  #dropHookAudio .file-btn{background:var(--teal);color:#fff}
+  #dropHookSrt .file-btn{background:var(--gold);color:#fff}
+  .num.gold{background:var(--gold);box-shadow:0 8px 16px -6px rgba(154,107,0,.45)}
   .drop strong{font-size:16.5px;display:block;line-height:1.35}
   .drop p{color:var(--muted);font-size:13px;margin:5px 0 13px;line-height:1.55;min-height:40px}
   .file-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--text);color:var(--bg);border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px;width:100%;transition:filter .15s,transform .15s}
@@ -108,7 +111,7 @@
   .file-btn:active{transform:scale(.985)}
   #dropAudio .file-btn{background:var(--teal);color:#fff}
   #dropSrt .file-btn{background:var(--gold);color:#fff}
-  @media(prefers-color-scheme:dark){#dropAudio .file-btn,#dropSrt .file-btn{color:#191007}}
+  @media(prefers-color-scheme:dark){#dropAudio .file-btn,#dropSrt .file-btn,#dropHookAudio .file-btn,#dropHookSrt .file-btn{color:#191007}}
   input[type=file]{display:none}
   .fname{display:none;margin-top:11px;background:var(--green-bg);color:var(--green);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;word-break:break-all;line-height:1.45}
   .fname.show{display:block}
@@ -183,7 +186,7 @@
       <div class="hero-text">
         <span class="badge"><i></i> সবকিছু এক জায়গায় গুছিয়ে নাও</span>
         <h1>ভিডিও প্রম্পট <span>মেকার</span></h1>
-        <p class="lead">রেফারেন্স ভিডিও, স্ক্রিপ্ট, অডিও আর SRT — চারটা জিনিস এখানে একবার দাও। এখান থেকে তৈরি হয়ে যাবে একটা নিখুঁত প্রম্পট। তারপর এক ট্যাপে Claude খুলে যাবে আর প্রম্পটটা কপি হয়ে যাবে — Claude-এ গিয়ে ফাইলগুলো অ্যাটাচ করে পেস্ট করে Send চাপলেই কাজ শেষ।</p>
+        <p class="lead">রেফারেন্স ভিডিও, হুকের স্ক্রিপ্ট-ভয়েস-SRT, মূল স্ক্রিপ্ট, অডিও আর SRT — সবকিছু এখানে একবার দাও। এখান থেকে তৈরি হয়ে যাবে একটা নিখুঁত প্রম্পট। তারপর এক ট্যাপে Claude খুলে যাবে আর প্রম্পটটা কপি হয়ে যাবে — Claude-এ গিয়ে ফাইলগুলো অ্যাটাচ করে পেস্ট করে Send চাপলেই কাজ শেষ।</p>
       </div>
       <div class="frame" aria-hidden="true">
         <div class="screen">
@@ -195,7 +198,7 @@
     </div>
     <div class="steps">
       <div class="step"><b>১</b><strong>ফাইলগুলো দাও</strong><small>রেফারেন্স ভিডিও, অডিও আর SRT ফাইল সিলেক্ট করো</small></div>
-      <div class="step"><b>২</b><strong>স্ক্রিপ্ট লেখো</strong><small>ভিডিওতে যা বলা / দেখানো হবে, সেই স্ক্রিপ্টটা বসাও</small></div>
+      <div class="step"><b>২</b><strong>হুক + স্ক্রিপ্ট দাও</strong><small>শুরুর হুকের স্ক্রিপ্ট, ভয়েস আর SRT — তারপর মূল স্ক্রিপ্টটা বসাও</small></div>
       <div class="step"><b>৩</b><strong>Claude-এ পাঠাও</strong><small>“Claude-এ নিয়ে যাও” চাপলে Claude খুলবে — ওখানে ফাইল অ্যাটাচ + পেস্ট করে Send</small></div>
     </div>
     <div class="perf" style="margin-top:22px" aria-hidden="true"></div>
@@ -239,9 +242,41 @@
     </div>
   </section>
 
-  <!-- STEP 2 SCRIPT -->
+  <!-- STEP 2 HOOK -->
   <section class="card">
-    <div class="card-head"><div><h2>২ · স্ক্রিপ্ট</h2><p>এই গল্প / কথাগুলো দিয়েই ভিডিওটা হবে। যত পরিষ্কার করে লিখবে, Claude তত ভালো সিন বানাতে পারবে।</p></div><div class="num">২</div></div>
+    <div class="card-head"><div><h2>২ · হুক — ভিডিওর শুরু</h2><p>ভিডিওর একদম প্রথম অংশটাই হুক — দর্শককে আটকে রাখার জায়গা। হুকের আলাদা স্ক্রিপ্ট, ভয়েস আর SRT এখানে দাও। প্রম্পটে এগুলো মূল স্ক্রিপ্টের আগে আলাদা সেকশনে যাবে, যাতে Claude হুকের সিনগুলো সবার আগে বানায়। হুক না দিলেও চলবে — তখন Claude মূল স্ক্রিপ্টের শুরু থেকেই হুক বানিয়ে নেবে।</p></div><div class="num gold">২</div></div>
+    <label class="lbl" for="hookText">হুকের স্ক্রিপ্ট</label>
+    <textarea id="hookText" rows="4" placeholder="ভিডিওর প্রথম কয়েক সেকেন্ডে যা বলা / দেখানো হবে...&#10;&#10;যেমন: তুমি কি জানো, এই ছেলেটাই একদিন পুরো গ্রাম বদলে দিয়েছিল?"></textarea>
+    <div class="meta"><span id="hookMeta">০ শব্দ</span><span>হুক ঐচ্ছিক — দিলে ভিডিওর শুরুটা হবে ঠিক তোমার ভাবনা মতো</span></div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="drop" id="dropHookAudio">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a3 3 0 0 0-3 3v6.5a3 3 0 0 0 6 0V5.5a3 3 0 0 0-3-3Z"/><path d="M19 10.5V12a7 7 0 0 1-14 0v-1.5"/><path d="M12 19v2.5"/></svg></div>
+        <strong>হুকের ভয়েস / অডিও</strong>
+        <p>শুধু হুক অংশের ন্যারেশন ফাইল — MP3, WAV, M4A</p>
+        <label class="file-btn" for="hookAudioFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12.5"/></svg>অডিও সিলেক্ট করো</label>
+        <input type="file" id="hookAudioFile" accept="audio/*">
+        <div class="fname" id="hookAudioName"></div>
+        <audio id="hookAudioPrev" controls></audio>
+      </div>
+      <div class="drop" id="dropHookSrt">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M10.9 10a2.3 2.3 0 1 0 0 4M17.9 10a2.3 2.3 0 1 0 0 4"/></svg></div>
+        <strong>হুকের SRT ফাইল</strong>
+        <p>হুক অংশের .srt ফাইল — টাইমিংসহ লেখা প্রম্পটে ঢুকে যাবে</p>
+        <label class="file-btn" for="hookSrtFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15.5V18a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18v-2.5"/><path d="m7 8 5-5 5 5"/><path d="M12 3v12.5"/></svg>SRT সিলেক্ট করো</label>
+        <input type="file" id="hookSrtFile" accept=".srt,.vtt,.txt,text/plain">
+        <div class="fname" id="hookSrtName"></div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <label class="lbl" for="hookSrtText">অথবা হুকের SRT-এর লেখা এখানে পেস্ট করো</label>
+      <textarea id="hookSrtText" rows="4" placeholder="1&#10;00:00:00,000 --> 00:00:02,500&#10;হুকের সাবটাইটেলের লেখা..."></textarea>
+      <div class="meta"><span id="hookSrtMeta">কোনো হুক SRT দেওয়া হয়নি</span><span>ফাইল দিলে এখানে অটো বসে যাবে</span></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 SCRIPT -->
+  <section class="card">
+    <div class="card-head"><div><h2>৩ · স্ক্রিপ্ট</h2><p>এই গল্প / কথাগুলো দিয়েই ভিডিওটা হবে। যত পরিষ্কার করে লিখবে, Claude তত ভালো সিন বানাতে পারবে।</p></div><div class="num">৩</div></div>
     <label class="lbl" for="scriptText">তোমার স্ক্রিপ্ট</label>
     <textarea id="scriptText" rows="9" placeholder="এখানে পুরো স্ক্রিপ্টটা লেখো বা পেস্ট করো...&#10;&#10;যেমন: একটা ছোট ছেলে প্রতিদিন স্কুলে যায়..."></textarea>
     <div class="meta"><span id="scriptMeta">০ শব্দ</span><span>স্ক্রিপ্ট ছাড়া প্রম্পট তৈরি হবে না</span></div>
@@ -293,6 +328,9 @@
       <li id="chkScript"><span class="dot">–</span> স্ক্রিপ্ট</li>
       <li id="chkAudio"><span class="dot">–</span> অডিও ফাইল</li>
       <li id="chkSrt"><span class="dot">–</span> SRT সাবটাইটেল</li>
+      <li id="chkHookScript"><span class="dot">–</span> হুকের স্ক্রিপ্ট</li>
+      <li id="chkHookAudio"><span class="dot">–</span> হুকের অডিও</li>
+      <li id="chkHookSrt"><span class="dot">–</span> হুকের SRT</li>
     </ul>
     <div style="height:16px"></div>
     <button class="btn btn-primary" id="genBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 13.7 9.3 19.5 11 13.7 12.7 12 18.5 10.3 12.7 4.5 11 10.3 9.3Z"/><path d="M19 3.2v2.8M17.6 4.6h2.8"/></svg>প্রম্পট তৈরি করো</button>
@@ -302,7 +340,7 @@
       <div style="height:20px"></div>
       <label class="lbl" for="promptOut">তোমার তৈরি প্রম্পট — চাইলে এখানে এডিটও করতে পারবে</label>
       <textarea id="promptOut"></textarea>
-      <div class="meta"><span id="promptMeta"></span><span>Claude-এ পাঠানোর আগে ফাইল ৩টা ওখানে অ্যাটাচ করে নিও</span></div>
+      <div class="meta"><span id="promptMeta"></span><span>Claude-এ পাঠানোর আগে সব ফাইল (হুকেরগুলোসহ) ওখানে অ্যাটাচ করে নিও</span></div>
 
       <button class="btn btn-claude" id="claudeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 17.5 17.5 6.5"/><path d="M8.2 6.5h9.3v9.3"/></svg>Claude-এ নিয়ে যাও — প্রম্পট কপি হয়ে Claude খুলবে</button>
       <div class="notice good" id="goodBox"></div>
@@ -313,7 +351,7 @@
       <div class="how">
         <strong>Claude-এ গিয়ে কী করবে — ৩টা ধাপ:</strong>
         <ol>
-          <li><strong>ফাইল অ্যাটাচ করো:</strong> Claude-এর চ্যাটে 📎 বাটনে চেপে রেফারেন্স ভিডিও, অডিও আর SRT ফাইলটা দিয়ে দাও (এই পেজ থেকে ফাইল সরাসরি Claude-এ পাঠানো যায় না — ব্রাউজারের নিরাপত্তার জন্য প্রতিটা সাইট নিজের ফাইল নিজের কাছেই রাখে)।</li>
+          <li><strong>ফাইল অ্যাটাচ করো:</strong> Claude-এর চ্যাটে 📎 বাটনে চেপে রেফারেন্স ভিডিও, হুকের অডিও ও SRT, মূল অডিও আর SRT ফাইলগুলো দিয়ে দাও (এই পেজ থেকে ফাইল সরাসরি Claude-এ পাঠানো যায় না — ব্রাউজারের নিরাপত্তার জন্য প্রতিটা সাইট নিজের ফাইল নিজের কাছেই রাখে)।</li>
           <li><strong>প্রম্পট বসাও:</strong> “Claude-এ নিয়ে যাও” চাপলে প্রম্পটটা কপি হয়ে যাবে — Claude খুললে চ্যাট বক্সে পেস্ট (Paste) করে দাও। প্রম্পট ছোট হলে সেটা অটো বসেও যেতে পারে।</li>
           <li><strong>Send চাপো:</strong> ব্যাস, Claude তোমার প্রম্পট অনুযায়ী কাজ শুরু করে দেবে।</li>
         </ol>
@@ -329,7 +367,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
-var state = { video:null, audio:null, audioDur:"", srtFileName:"" };
+var state = { video:null, audio:null, audioDur:"", srtFileName:"", hookAudio:null, hookAudioDur:"", hookSrtFileName:"" };
 function $(id){return document.getElementById(id)}
 function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},3200); }
 function fmtSize(b){ if(!b) return ""; if(b>1048576) return (b/1048576).toFixed(1)+" MB"; return Math.round(b/1024)+" KB"; }
@@ -350,6 +388,16 @@ function refreshChecks(){
   var srt = $("srtText").value;
   var cues = (srt.match(/-->/g)||[]).length;
   $("srtMeta").textContent = srt.trim() ? (cues>0 ? cues+"টা সাবটাইটেল লাইন পাওয়া গেছে" : srt.length+" অক্ষরের SRT লেখা") : "কোনো SRT দেওয়া হয়নি";
+  var hasHook = $("hookText").value.trim().length>0;
+  setCheck("chkHookScript", hasHook, hasHook ? "হুকের স্ক্রিপ্ট — দেওয়া হয়েছে" : "হুকের স্ক্রিপ্ট (দেওয়া হয়নি)");
+  setCheck("chkHookAudio", !!state.hookAudio, state.hookAudio ? "হুকের অডিও — "+state.hookAudio.name : "হুকের অডিও (দেওয়া হয়নি)");
+  var hasHookSrt = $("hookSrtText").value.trim().length>0;
+  setCheck("chkHookSrt", hasHookSrt, hasHookSrt ? "হুকের SRT — দেওয়া হয়েছে" : "হুকের SRT (দেওয়া হয়নি)");
+  var hw = $("hookText").value.trim() ? $("hookText").value.trim().split(/\s+/).length : 0;
+  $("hookMeta").textContent = hw + " শব্দ · " + $("hookText").value.length + " অক্ষর";
+  var hsrt = $("hookSrtText").value;
+  var hcues = (hsrt.match(/-->/g)||[]).length;
+  $("hookSrtMeta").textContent = hsrt.trim() ? (hcues>0 ? hcues+"টা সাবটাইটেল লাইন পাওয়া গেছে" : hsrt.length+" অক্ষরের SRT লেখা") : "কোনো হুক SRT দেওয়া হয়নি";
 }
 function handleVideo(file){
   if(!file) return; state.video=file;
@@ -369,12 +417,29 @@ function handleSrt(file){
   r.onload=function(){ $("srtText").value = r.result; $("srtName").textContent="✓ "+file.name+" · "+fmtSize(file.size)+" — লেখা নিচে বসে গেছে"; $("srtName").classList.add("show"); refreshChecks(); };
   r.readAsText(file);
 }
+function handleHookAudio(file){
+  if(!file) return; state.hookAudio=file;
+  $("hookAudioName").textContent = "✓ "+file.name+" · "+fmtSize(file.size); $("hookAudioName").classList.add("show");
+  var a=$("hookAudioPrev"); a.src=URL.createObjectURL(file); a.classList.add("show");
+  a.onloadedmetadata=function(){ if(isFinite(a.duration)){ var s=Math.round(a.duration); state.hookAudioDur = Math.floor(s/60)+" মিনিট "+(s%60)+" সেকেন্ড"; } refreshChecks(); };
+  refreshChecks();
+}
+function handleHookSrt(file){
+  if(!file) return; state.hookSrtFileName=file.name;
+  var r=new FileReader();
+  r.onload=function(){ $("hookSrtText").value = r.result; $("hookSrtName").textContent="✓ "+file.name+" · "+fmtSize(file.size)+" — লেখা নিচে বসে গেছে"; $("hookSrtName").classList.add("show"); refreshChecks(); };
+  r.readAsText(file);
+}
 $("videoFile").addEventListener("change",function(e){handleVideo(e.target.files[0])});
 $("audioFile").addEventListener("change",function(e){handleAudio(e.target.files[0])});
 $("srtFile").addEventListener("change",function(e){handleSrt(e.target.files[0])});
+$("hookAudioFile").addEventListener("change",function(e){handleHookAudio(e.target.files[0])});
+$("hookSrtFile").addEventListener("change",function(e){handleHookSrt(e.target.files[0])});
 $("scriptText").addEventListener("input",refreshChecks);
 $("srtText").addEventListener("input",refreshChecks);
-[["dropVideo",handleVideo],["dropAudio",handleAudio],["dropSrt",handleSrt]].forEach(function(pair){
+$("hookText").addEventListener("input",refreshChecks);
+$("hookSrtText").addEventListener("input",refreshChecks);
+[["dropVideo",handleVideo],["dropAudio",handleAudio],["dropSrt",handleSrt],["dropHookAudio",handleHookAudio],["dropHookSrt",handleHookSrt]].forEach(function(pair){
   var el=$(pair[0]);
   el.addEventListener("dragover",function(e){e.preventDefault();el.classList.add("drag")});
   el.addEventListener("dragleave",function(){el.classList.remove("drag")});
@@ -384,13 +449,17 @@ $("srtText").addEventListener("input",refreshChecks);
 function buildPrompt(){
   var script=$("scriptText").value.trim();
   var srt=$("srtText").value.trim();
+  var hookScript=$("hookText").value.trim();
+  var hookSrt=$("hookSrtText").value.trim();
   var lines=[];
-  lines.push("তুমি আমার ভিডিও তৈরির সহকারী। আমি তোমাকে একটা রেফারেন্স ভিডিও, একটা স্ক্রিপ্ট, একটা অডিও ফাইল আর SRT সাবটাইটেল দিচ্ছি। এগুলো দেখে-শুনে আমার জন্য নতুন ভিডিওর সম্পূর্ণ প্ল্যান / সিন-বাই-সিন প্রম্পট তৈরি করে দাও।");
+  lines.push("তুমি আমার ভিডিও তৈরির সহকারী। আমি তোমাকে একটা রেফারেন্স ভিডিও, ভিডিওর শুরুর হুক (স্ক্রিপ্ট + ভয়েস + SRT), একটা মূল স্ক্রিপ্ট, একটা অডিও ফাইল আর SRT সাবটাইটেল দিচ্ছি। এগুলো দেখে-শুনে আমার জন্য নতুন ভিডিওর সম্পূর্ণ প্ল্যান / সিন-বাই-সিন প্রম্পট তৈরি করে দাও।");
   lines.push("");
   lines.push("=== যা যা দিচ্ছি ===");
   lines.push("১) রেফারেন্স ভিডিও: "+(state.video ? "অ্যাটাচ করা হয়েছে ("+state.video.name+") — এই ভিডিওর স্টাইল, ক্যারেক্টার লুক, কালার, ক্যামেরা মুভমেন্ট আর পেসিং হুবহু ফলো করো।" : "এই মেসেজের সাথে অ্যাটাচ করা রেফারেন্স ভিডিওটা দেখো — ওটার স্টাইল, লুক আর পেসিং ফলো করো।"));
   lines.push("২) অডিও ফাইল: "+(state.audio ? "অ্যাটাচ করা হয়েছে ("+state.audio.name+(state.audioDur?", দৈর্ঘ্য প্রায় "+state.audioDur:"")+")।" : "অ্যাটাচ করা অডিওটা শোনো।"));
   lines.push("৩) SRT ফাইল: "+(srt ? "নিচে দেওয়া হলো।" : "দেওয়া হয়নি।"));
+  lines.push("৪) হুকের অডিও ফাইল: "+(state.hookAudio ? "অ্যাটাচ করা হয়েছে ("+state.hookAudio.name+(state.hookAudioDur?", দৈর্ঘ্য প্রায় "+state.hookAudioDur:"")+") — এটা শুধু ভিডিওর হুক অংশের ভয়েস।" : "দেওয়া হয়নি।"));
+  lines.push("৫) হুকের SRT: "+(hookSrt ? "নিচে হুক সেকশনে দেওয়া হলো।" : "দেওয়া হয়নি।"));
   lines.push("");
   lines.push("=== ভিডিওর সেটিংস ===");
   lines.push("- স্টাইল: "+$("styleSel").value);
@@ -399,6 +468,20 @@ function buildPrompt(){
   lines.push("- ভয়েস: "+$("voiceSel").value);
   lines.push("- সাবটাইটেল: "+$("subSel").value);
   if($("extraText").value.trim()){ lines.push("- আমার বিশেষ নির্দেশ: "+$("extraText").value.trim()); }
+  lines.push("");
+  lines.push("=== হুক (ভিডিওর একদম শুরু — সবার আগে) ===");
+  if(hookScript){
+    lines.push("হুকের স্ক্রিপ্ট:");
+    lines.push(hookScript);
+    lines.push("নির্দেশ: ভিডিওটা এই হুক দিয়েই শুরু হবে। হুকের সিনগুলো সবার আগে বানাও — হুকের ভয়েস (অডিও) আর হুকের SRT-এর টাইমিং অনুযায়ী। প্রথম ৩–৫ সেকেন্ডেই যেন দর্শকের মনোযোগ আটকে যায়, তারপর স্বাভাবিকভাবে মূল স্ক্রিপ্টে ঢুকবে।");
+  } else {
+    lines.push("আলাদা করে হুক দেওয়া হয়নি — মূল স্ক্রিপ্টের শুরু থেকেই একটা শক্তিশালী, মনোযোগ-আটকানো হুক বানিয়ে ভিডিওটা শুরু করো।");
+  }
+  if(hookSrt){
+    lines.push("");
+    lines.push("--- হুকের SRT (টাইমিংসহ) ---");
+    lines.push(hookSrt);
+  }
   lines.push("");
   lines.push("=== স্ক্রিপ্ট ===");
   lines.push(script);
@@ -410,7 +493,7 @@ function buildPrompt(){
   lines.push("");
   lines.push("=== তোমার কাজ ===");
   lines.push("১. প্রথমে রেফারেন্স ভিডিওটা ভালো করে বিশ্লেষণ করো — স্টাইল, চরিত্র, ব্যাকগ্রাউন্ড, রং আর এডিটিং প্যাটার্ন।");
-  lines.push("২. তারপর স্ক্রিপ্টটাকে অডিও + SRT-এর টাইমিং অনুযায়ী সিনে ভাগ করো।");
+  lines.push("২. সবার আগে হুকের স্ক্রিপ্ট + হুকের অডিও/SRT দিয়ে হুকের সিনগুলো বানাও, তারপর মূল স্ক্রিপ্টটাকে অডিও + SRT-এর টাইমিং অনুযায়ী সিনে ভাগ করো।");
   lines.push("৩. প্রতিটা সিনের জন্য আলাদা করে দাও: সিন নম্বর, সময় (শুরু–শেষ), ভিজ্যুয়াল বর্ণনা, ক্যারেক্টার কী করছে, ক্যামেরা অ্যাঙ্গেল, আর সেই সিনের জন্য ব্যবহারযোগ্য বিস্তারিত ইংরেজি ভিডিও-জেনারেশন প্রম্পট — প্রতিটা প্রম্পটেই \"flat 2D cartoon animation\" লিখে 2D স্টাইলটা নিশ্চিত করবে।");
   lines.push("৪. চরিত্রের চেহারা-পোশাক সব সিনে একই রাখো (character consistency)।");
   lines.push("৫. কিছু বুঝতে সমস্যা হলে বা কোনো তথ্য কম থাকলে অনুমান না করে আমাকে জিজ্ঞেস করো।");
@@ -422,7 +505,7 @@ function buildPrompt(){
 $("genBtn").addEventListener("click",function(){
   var warn=$("warnBox"); warn.classList.remove("show");
   if(!$("scriptText").value.trim()){
-    warn.textContent="⚠️ আগে স্ক্রিপ্টটা লেখো — স্ক্রিপ্ট ছাড়া প্রম্পট তৈরি করা যাবে না। উপরের “২ · স্ক্রিপ্ট” ঘরে তোমার গল্পটা বসাও।";
+    warn.textContent="⚠️ আগে স্ক্রিপ্টটা লেখো — স্ক্রিপ্ট ছাড়া প্রম্পট তৈরি করা যাবে না। উপরের “৩ · স্ক্রিপ্ট” ঘরে তোমার গল্পটা বসাও।";
     warn.classList.add("show"); $("scriptText").focus(); return;
   }
   var p=buildPrompt();
